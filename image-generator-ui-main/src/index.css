@@ -1,0 +1,191 @@
+@import url('https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 🌸 SOFT PEACH + LAVENDER THEME */
+
+@layer base {
+  :root {
+    /* Background & Text */
+    --background: 20 100% 97%;        /* #FFF6F2 */
+    --foreground: 240 15% 20%;
+
+    /* Cards */
+    --card: 0 0% 100%;
+    --card-foreground: 240 15% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 15% 20%;
+
+    /* Primary - Peach */
+    --primary: 15 100% 70%;           /* #FF8C6B */
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - Lavender */
+    --secondary: 260 70% 75%;         /* #9C88FF */
+    --secondary-foreground: 0 0% 100%;
+
+    /* Muted */
+    --muted: 20 60% 92%;
+    --muted-foreground: 240 10% 40%;
+
+    /* Accent */
+    --accent: 260 70% 75%;
+    --accent-foreground: 240 15% 20%;
+
+    --destructive: 0 80% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders */
+    --border: 20 40% 88%;
+    --input: 20 40% 88%;
+    --ring: 260 70% 75%;
+
+    --radius: 1rem;
+
+    /* Soft Glass */
+    --glass-bg: 0 0% 100% / 0.6;
+    --glass-border: 260 40% 85% / 0.4;
+    --glass-highlight: 0 0% 100% / 0.6;
+
+    --glow-primary: 15 100% 70%;
+    --glow-secondary: 260 70% 75%;
+
+    --neon-purple: 260 70% 75%;
+    --neon-blue: 200 80% 80%;
+    --warm-beige: 20 80% 85%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased text-base;
+    font-family: 'Satoshi', 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Satoshi', 'Inter', sans-serif;
+  }
+}
+
+@layer components {
+  .glass {
+    background: hsl(var(--glass-bg));
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid hsl(var(--glass-border));
+  }
+
+  .glass-strong {
+    background: hsl(0 0% 100% / 0.8);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border: 1px solid hsl(var(--glass-border));
+  }
+
+  .glass-card {
+    background: hsl(var(--glass-bg));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid hsl(var(--glass-border));
+    box-shadow: 
+      0 10px 30px hsl(15 100% 70% / 0.08),
+      inset 0 1px 0 hsl(var(--glass-highlight));
+    transition: all 0.3s ease;
+  }
+
+  .glass-card:hover {
+    box-shadow: 
+      0 16px 40px hsl(260 70% 75% / 0.15);
+    transform: translateY(-4px);
+  }
+
+  .glow-button {
+    background: linear-gradient(135deg, #FF8C6B, #9C88FF);
+    box-shadow: 0 8px 25px rgba(255, 140, 107, 0.3);
+    transition: all 0.3s ease;
+  }
+
+  .glow-button:hover {
+    box-shadow: 0 12px 35px rgba(156, 136, 255, 0.4);
+    transform: translateY(-2px);
+  }
+
+  .glow-button:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  .ghost-button {
+    background: transparent;
+    border: 1px solid hsl(var(--border));
+    color: hsl(var(--foreground));
+    transition: all 0.3s ease;
+  }
+
+  .ghost-button:hover {
+    background: hsl(20 60% 94%);
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, #FF8C6B, #9C88FF);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-text-warm {
+    background: linear-gradient(135deg, #FF8C6B, #FFD6C2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .mesh-gradient {
+    background:
+      radial-gradient(ellipse at 20% 50%, hsl(15 100% 85% / 0.4) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, hsl(260 70% 85% / 0.4) 0%, transparent 50%),
+      hsl(var(--background));
+  }
+
+  .section-padding {
+    @apply px-6 py-24 md:px-12 lg:px-20 xl:px-32;
+  }
+
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.4;
+    animation: float 8s ease-in-out infinite;
+  }
+
+  .orb-purple { background: #9C88FF; }
+  .orb-blue { background: #A5C8FF; }
+  .orb-warm { background: #FFB7A5; }
+
+  .step-connector {
+    background: linear-gradient(90deg, #FF8C6B, #9C88FF);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(20px, -30px) scale(1.05); }
+  66% { transform: translate(-15px, 15px) scale(0.95); }
+}
+html {
+  scroll-behavior: smooth;
+}
